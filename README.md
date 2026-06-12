@@ -1,6 +1,6 @@
 # 🏢 sapsxpg
 
-A Python SAP penetration testing tool for enumerating and executing OS commands via the [`SXPG_CALL_SYSTEM`](https://help.sap.com/saphelp_scm700_ehp01/helpdata/EN/4d/947a7c2cdb6c14e10000000a15822b/content.htm?no_cache=true) function module over RFC.
+A Python SAP penetration testing tool for enumerating and executing OS commands via the [`SXPG_CALL_SYSTEM`](https://help.sap.com/saphelp_scm700_ehp01/helpdata/EN/4d/947a7c2cdb6c14e10000000a15822b/content.htm?no_cache=true) function module over [RFC (Remote Function Call)](https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4888068ad9134076e10000000a42189d.html).
 
 `sapsxpg` connects to a SAP system via RFC, enumerates external OS commands registered in `SM49`/`SM69`, and provides an interactive shell to execute them. It auto-detects the remote operating system, caches results locally, and can generate [toboggan](https://github.com/n3rada/toboggan)-compatible RCE proof-of-concept scripts for full shell escalation.
 
@@ -8,7 +8,7 @@ A Python SAP penetration testing tool for enumerating and executing OS commands 
 - **Interactive shell**: tab-completion, command history, built-in commands (`ls`, `cat`, `ps`, `env`)
 - **OS detection**: auto-filters commands by remote OS (Linux, Windows, Unix)
 - **RCE PoC generation**: produces a ready-to-use toboggan module from any arbitrary-execution command
-- **Connection modes**: direct RFC connection or load-balanced via Message Server
+- **Connection modes**: direct RFC connection or load-balanced via SAP Message Server
 
 > [!TIP]
 > If the SAP system has a command that allows arbitrary execution (e.g., `ZSH`, `ZBASH`), you can generate a PoC with `--rce-poc` and plug it into [toboggan](https://github.com/n3rada/toboggan) for a full semi-interactive shell.
