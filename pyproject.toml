@@ -5,19 +5,41 @@ build-backend = "uv_build"
 [project]
 name = "sapsxpg"
 version = "0.8.2"
-description = "Simplify the SXPG_CALL_SYSTEM usage on a targeted SAP system."
+description = "Python SAP pentesting tool for enumerating and executing OS commands via SXPG_CALL_SYSTEM (SM49/SM69) over RFC."
 authors = [
     {name = "n3rada",email = "72791564+n3rada@users.noreply.github.com"}
 ]
 license = {text = "GPL-3.0-or-later"}
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
+keywords = [
+    "sap", "sap-rfc", "sxpg", "sxpg-call-system", "sm49", "sm69",
+    "pentesting", "red-team", "offensive-security", "post-exploitation",
+    "rce", "command-execution", "python", "pyrfc",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+
 dependencies = [
     "prompt-toolkit>=3.0.52,<4.0.0",
 ]
 
 [project.urls]
 repository = "https://github.com/n3rada/sapsxpg"
+homepage = "https://github.com/n3rada/sapsxpg"
+documentation = "https://github.com/n3rada/sapsxpg/blob/main/README.md"
 
 [project.scripts]
 sapsxpg = 'sapsxpg.cli:main'
