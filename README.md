@@ -1,4 +1,4 @@
-# 🏢 sapsxpg
+# sapsxpg
 
 A Python SAP penetration testing tool for enumerating and executing OS commands via the [`SXPG_CALL_SYSTEM`](https://help.sap.com/saphelp_scm700_ehp01/helpdata/EN/4d/947a7c2cdb6c14e10000000a15822b/content.htm?no_cache=true) function module over [RFC (Remote Function Call)](https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/4888068ad9134076e10000000a42189d.html).
 
@@ -13,7 +13,7 @@ A Python SAP penetration testing tool for enumerating and executing OS commands 
 > [!TIP]
 > If the SAP system has a command that allows arbitrary execution (e.g., `ZSH`, `ZBASH`), you can generate a PoC with `--rce-poc` and plug it into [toboggan](https://github.com/n3rada/toboggan) for a full semi-interactive shell.
 
-## ⚙️ Prerequisite
+## Prerequisite
 
 The [`NWRFCSDK`](https://support.sap.com/en/product/connectors/nwrfcsdk.html) is proprietary SAP software. It requires an S-User account and specific permissions to download. Since SAP owns the intellectual property, it cannot be published or included inside this repository.
 
@@ -32,7 +32,7 @@ export LD_LIBRARY_PATH="$NWRFCSDK_PATH/lib:"
 > [!NOTE]
 > `pyrfc` is not declared as a hard dependency because it requires the proprietary NWRFCSDK to build. You must install it separately after setting up the SDK.
 
-## 📦 Installation
+## Installation
 
 Prefer using [`uv`](https://docs.astral.sh/uv/), a fast Python package manager that installs tools in isolated environments. Alternatively, [`pipx`](https://pypa.github.io/pipx/) or `pip` work as well.
 
@@ -74,13 +74,13 @@ pip install 'git+https://github.com/n3rada/sapsxpg.git'
 pip install pyrfc==3.3.1
 ```
 
-## 🧸 Usage
+## Usage
 
 ```shell
 sapsxpg <target> <username> <password> [options]
 ```
 
-### ⚡ Quickstart
+### Quick Start
 
 ```shell
 # Direct connection (default system number 00, client 500)
@@ -93,7 +93,7 @@ sapsxpg sap-server.example.com SAPUSER 'P@ssw0rd!' -c 100 -s 01
 sapsxpg sap-server.example.com SAPUSER 'P@ssw0rd!' -m msgserver -r PRD -g PUBLIC
 ```
 
-### 🔗 Connection Modes
+### Connection Modes
 
 | Flag | Description |
 |------|-------------|
@@ -106,7 +106,7 @@ sapsxpg sap-server.example.com SAPUSER 'P@ssw0rd!' -m msgserver -r PRD -g PUBLIC
 | `--no-trace` | Disable SAP RFC trace logging |
 | `--os` | Force OS filter: `linux`, `windows`, `unix`, `all`, `anyos` |
 
-### 🔍 Interactive Shell
+### Interactive Shell
 
 Once connected, `sapsxpg` drops you into an interactive shell with tab completion and command history. The shell supports:
 
@@ -116,7 +116,7 @@ Once connected, `sapsxpg` drops you into an interactive shell with tab completio
 
 The tool auto-detects the remote OS and filters commands accordingly. Results are cached locally for faster subsequent sessions.
 
-## 🎯 RCE Proof of Concept
+## RCE Proof of Concept
 
 Generate a [toboggan](https://github.com/n3rada/toboggan)-compatible RCE module from any SAP command that allows execution:
 
@@ -133,7 +133,7 @@ toboggan poc_sap-server.example.com_ZSH.py
 > [!NOTE]
 > The generated PoC handles the 128-character argument limit of `SXPG_CALL_SYSTEM` by base64-encoding the command and using `${IFS}` for space substitution.
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 **This tool is provided strictly for defensive security research, education, and authorized penetration testing.** You must have **explicit written authorization** before running this software against any system you do not own.
 
@@ -144,7 +144,7 @@ Acceptable environments include:
 
 Misuse of this project may result in legal action.
 
-## ⚖️ Legal Notice
+## Legal Notice
 
 Any unauthorized use of this tool in real-world environments or against systems without explicit permission from the system owner is strictly prohibited and may violate legal and ethical standards. The creators and contributors of this tool are not responsible for any misuse or damage caused.
 
